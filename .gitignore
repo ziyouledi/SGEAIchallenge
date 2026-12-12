@@ -1,0 +1,36 @@
+# Secrets / credentials
+.env
+.env.*
+*credentials*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Datasets, slices, checkpoints (kept on the cluster)
+lerobot/
+raw/
+data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+
+# Videos / local visual diagnostics
+visual_diagnostics/
+*.mp4
+*.avi
+*.mov
+
+# Logs and caches
+*.log
+logs/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store

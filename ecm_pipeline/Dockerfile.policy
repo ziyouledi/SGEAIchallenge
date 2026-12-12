@@ -1,0 +1,25 @@
+FROM python:3.12-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libgl1 ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements/policy-grpc.txt /app/requirements/policy-grpc.txt
+RUN pip install --no-cache-dir \
+    torch torchvision --index-url https://download.pytorch.org/whl/cu124 && \
+    pip install --no-cache-dir -r /app/requirements/policy-grpc.txt einops
+
+COPY robofinals/__init__.py /app/robofinals/__init__.py
+COPY robofinals/distributed /app/robofinals/distributed
+COPY ecm_pipeline /app/ecm_pipeline
+COPY checkpoints/baseline_act /app/checkpoints/baseline_act
+
+ENV ECM27_CKPT_ROOT=/app/checkpoints/baseline_act
+
+ENTRYPOINT ["python", "-m", "ecm_pipeline.grpc_policy_runner"]
